@@ -184,6 +184,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **`GET /api/submissions/<id>/` no longer returns `report_full` in `analyzer_reports`.** It is the raw analyzer output (a screenshot, VirusTotal or passive DNS report made a response of 2 MB) and the UI never read it. Ask for it with `?include=report_full`. The summary, taxonomy, level, score and target fields are unchanged.
+
 - Analysis engine layer (`connectors/engines.py`): every analysis job is started, fetched and
   announced through enabled `analysis` connectors (contract `catalog`, `start`, `fetch`, `webhook`;
   Cortex is the first). Disabling the `cortex` connector now stops new Cortex jobs; jobs already

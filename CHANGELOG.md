@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **Helm chart (`kubernetes/suspicious/`): Valkey with generated passwords.** Since 1.7.0 the app refuses a Redis without a password, but the chart ran both Redis instances with authentication off, so a deployment could not start. The two Bitnami Redis subcharts are replaced by a small in-repo `charts/valkey` subchart started with `requirepass`; the two passwords are generated once into `<release>-generated` (kept on upgrade and uninstall) and written to `settings.json` as `redis.broker_password` and `redis.cache_password`. The Redis Services are now named `<release>-broker` and `<release>-cache` (they were `-broker-master` and `-cache-master`), and `appVersion` is `1.9.0` instead of the never-released `1.0.0`, so the images default to a real tag. Upgrading an existing release recreates both Redis pods; their data is only cache and queue.
+
 ## [1.9.0] - 2026-11-26
 
 This section also holds the changes of 1.7.1 to 1.8.2, which never got sections of their own. Upgrading

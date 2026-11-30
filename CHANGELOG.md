@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-11-26
+
+This section also holds the changes of 1.7.1 to 1.8.2, which never got sections of their own. Upgrading
+from 1.8.2 (what production runs): read "Upgrading" below first.
+
 ### Upgrading
 
 - **Before upgrading, check that Settings > Connectors shows the Cortex connector ENABLED.** Until
@@ -777,3 +782,4 @@ task processing, observability, and request resilience.
   sync, dashboards, and the frontend/backend integration.
 
 [1.4.0]: https://github.com/thalesgroup-cert/suspicious/releases/tag/v1.4.0
+[1.9.0]: https://github.com/thalesgroup-cert/suspicious/releases/tag/v1.9.0

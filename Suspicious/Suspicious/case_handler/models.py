@@ -74,7 +74,7 @@ class Case(models.Model):
     challenged_result = models.CharField(max_length=20, choices=Result.choices, default=Result.UNCHALLENGED, verbose_name='Challenged Result')
     creation_date = models.DateTimeField(auto_now_add=True, db_index=True)
     last_update = models.DateTimeField(auto_now=True)
-    last_update_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='cases_last_update_by', null=True, blank=True)
+    last_update_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, related_name='cases_last_update_by', null=True, blank=True)
     lifecycle_state = models.CharField(
         max_length=20, choices=LifecycleState.choices,
         default=LifecycleState.CREATED, db_index=True,

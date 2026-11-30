@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- The preview, screenshot and AI model and dataset bucket names are configurable (`storage.s3.previews_bucket`, `screenshots_bucket`, `ai_models_bucket`, `ai_datasets_bucket`, or `MAIL_PREVIEW_BUCKET`, `SCREENSHOT_BUCKET`, `AI_MODELS_BUCKET`, `AI_DATASETS_BUCKET`); the defaults are unchanged. Needed where bucket names are global (GCS, S3NS) and for AI retraining there. The mail preview retention sweep now cleans the configured preview bucket, not always `mail-previews`.
+
 ## [1.9.0] - 2026-11-26
 
 This section also holds the changes of 1.7.1 to 1.8.2, which never got sections of their own. Upgrading

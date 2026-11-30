@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `app.secure_redirect_exempt` (default empty): regular expressions for paths served over plain HTTP although HTTPS is forced (Django `SECURE_REDIRECT_EXEMPT`), for trusted in-cluster callers such as the email feeder reading `/api/config/`. An invalid pattern stops startup and names the key.
+
 ## [1.9.0] - 2026-11-26
 
 This section also holds the changes of 1.7.1 to 1.8.2, which never got sections of their own. Upgrading

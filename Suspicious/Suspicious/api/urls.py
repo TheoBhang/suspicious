@@ -54,6 +54,7 @@ from api.views.settings import (
     SettingsListItemDeleteView,
     SettingsListView,
 )
+from api.views.blocklist import BlocklistView
 from api.views.submit import (
     SubmitConfigView,
     SubmitFileView,
@@ -137,6 +138,7 @@ urlpatterns = [
     path("submissions/<int:submission_id>/urls/<int:url_id>/analyze/",
          SubmissionUrlAnalyzeView.as_view(), name="submission-url-analyze"),
 
+    path("blocklist/<str:kind>/", BlocklistView.as_view(), name="blocklist"),
     path("settings/list/<str:section>/", SettingsListView.as_view(), name="settings-list"),
     path("settings/list/<str:section>/history/", SettingsListHistoryView.as_view(), name="settings-list-history"),
     path("settings/list/<str:section>/<int:item_id>/", SettingsListItemDeleteView.as_view(), name="settings-list-delete"),

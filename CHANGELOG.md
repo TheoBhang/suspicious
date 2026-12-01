@@ -37,6 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Blocklist feed.** `GET /api/blocklist/<domains|urls|ips|hashes>/` (Admin or CERT token; `days`, `limit`, `fmt=text|json`; ETag and 304) returns the indicators of the last 30 to 90 days of cases still judged Dangerous, one per line, for proxies, DNS and firewalls to poll. An indicator is listed only if it is itself malicious, and never if it is one of your own domains, allow-listed, a campaign (simulation) domain, a public suffix or shared host, or a private address; the domain deny list is included. See [blocklist feed](docs/operations/blocklist-feed.md).
 - `fixture_engine` connector (dev and tests only, inert until `confirm_fixture` is true): an instant fake analysis engine whose verdicts come from markers in the value, plus a "Running without Cortex (dev)" recipe in `docs/components/backend/connectors.md`.
 - `cortex` connector (category Analysis, provides `analysis`): Cortex config, health and the 60 s analyzer sync now live in the connector framework, using the existing `integrations.cortex` section. `Analyzer` gains a `source` column; disabling the last enabled analysis connector needs `force: true` (409 `last_analysis_connector` otherwise).
 - Settings "AI model" card for Admins, shown while the `ai_model` connector is enabled: connector

@@ -185,6 +185,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- While the domain-age check reports a young domain, a "clean" vote from a trusted reputation source about it is counted as no data, so a days-old domain no longer turns Safe on a service's silence. Switch: `scoring.young_domain_clean_is_unknown`.
 - Analysis engine layer (`connectors/engines.py`): every analysis job is started, fetched and
   announced through enabled `analysis` connectors (contract `catalog`, `start`, `fetch`, `webhook`;
   Cortex is the first). Disabling the `cortex` connector now stops new Cortex jobs; jobs already

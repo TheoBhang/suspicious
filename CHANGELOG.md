@@ -211,6 +211,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Calendar invitations are read.** A mail whose only body was a calendar part read as "Encrypted email" with no text, and the links, organizer and attendees of an invitation (in `LOCATION`, `DESCRIPTION`, `URL` and the conference fields, inline or as an `.ics` attachment) were never extracted, so a calendar-borne phishing link was not analysed. The invitation is now parsed (`common/calendar_text.py`, a copy in the feeder): its links and addresses become observables of the mail, and a calendar-only mail reads as its invitation. See [calendar invitations](docs/operations/calendar-invites.md).
+
 - A repeated finalisation of a case already in a campaign sends `campaign_updated` again, and
   TheHive's campaign sync is idempotent, so the alert is not duplicated. The run also stores the
   case's ChromaDB document if it is missing and tags the campaign's members, so a worker killed

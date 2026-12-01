@@ -211,6 +211,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Two mails from one reporter in the same second no longer collide.** The feeder named a submission's working folder `<sender>-submission-<YYMMDDHHMMSS>`, keeping only the one-second date part of the mail's reference, so two mails from the same sender in the same second shared a folder and the second failed with "Destination path ... already exists" (only one of three mails sent together was fetched). The folder now carries the whole reference.
+
 - A repeated finalisation of a case already in a campaign sends `campaign_updated` again, and
   TheHive's campaign sync is idempotent, so the alert is not duplicated. The run also stores the
   case's ChromaDB document if it is missing and tags the campaign's members, so a worker killed

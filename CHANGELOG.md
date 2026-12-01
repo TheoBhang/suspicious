@@ -211,6 +211,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The text the AI classifier reads is what a person sees.** The text taken from an HTML mail (the fallback when there is no plain part) no longer includes CSS-hidden blocks (`display:none`, zero font size, zero opacity, `hidden`), HTML comments, script and style, and zero-width, bidi, variation-selector and Unicode tag characters are removed from every body text. The same parser (`common/visible_text.py`, a copy in the feeder) is used by the feeder, the web-submission parser and the label sync, so training and live text stay alike. The plain part is still preferred when present. Re-embed note: only HTML-only mails and mails with invisible characters read differently; measure the gap with `ai_model_text_gap` after upgrading.
 - A repeated finalisation of a case already in a campaign sends `campaign_updated` again, and
   TheHive's campaign sync is idempotent, so the alert is not duplicated. The run also stores the
   case's ChromaDB document if it is missing and tags the campaign's members, so a worker killed

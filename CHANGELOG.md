@@ -37,6 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Hypercare connector** (off by default). The cases of the reporters it lists (`reporters`: emails or usernames) are sent to the SOC when finalised, as an automatic challenge: a TheHive alert, or a mail to the CERT users when TheHive is off. The case timeline says it was automatic, no verdict is proposed (nothing reaches the AI label ledger), the reporter's own challenge statistics are not touched, and the verdict is unchanged. See [hypercare](docs/operations/hypercare.md).
 - `fixture_engine` connector (dev and tests only, inert until `confirm_fixture` is true): an instant fake analysis engine whose verdicts come from markers in the value, plus a "Running without Cortex (dev)" recipe in `docs/components/backend/connectors.md`.
 - `cortex` connector (category Analysis, provides `analysis`): Cortex config, health and the 60 s analyzer sync now live in the connector framework, using the existing `integrations.cortex` section. `Analyzer` gains a `source` column; disabling the last enabled analysis connector needs `force: true` (409 `last_analysis_connector` otherwise).
 - Settings "AI model" card for Admins, shown while the `ai_model` connector is enabled: connector

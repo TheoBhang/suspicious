@@ -37,6 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Links that go elsewhere** (`Mail.link_mismatches`; migration `mail_feeder` 0023). When a mail is read, each HTML link whose visible text is a web address on one site but whose target is another is recorded (gateway-rewritten links are decoded first, undecodable ones skipped) and shown in the case as "Links that go elsewhere" (`case_infos.link_mismatches`). It does not change the score. See [link mismatch](docs/operations/link-mismatch.md).
 - `fixture_engine` connector (dev and tests only, inert until `confirm_fixture` is true): an instant fake analysis engine whose verdicts come from markers in the value, plus a "Running without Cortex (dev)" recipe in `docs/components/backend/connectors.md`.
 - `cortex` connector (category Analysis, provides `analysis`): Cortex config, health and the 60 s analyzer sync now live in the connector framework, using the existing `integrations.cortex` section. `Analyzer` gains a `source` column; disabling the last enabled analysis connector needs `force: true` (409 `last_analysis_connector` otherwise).
 - Settings "AI model" card for Admins, shown while the `ai_model` connector is enabled: connector

@@ -140,6 +140,22 @@ export function InvestigationOverview({
         )}
       </Section>
 
+      {ci?.link_mismatches?.length ? (
+        <Section title="Links that go elsewhere">
+          <Stack spacing={1}>
+            <Typography variant="body2" color="text.secondary">
+              These links show one address in the mail but open another. Shown as text on purpose: do not open them.
+            </Typography>
+            {ci.link_mismatches.map((l) => (
+              <Box key={`${l.shown}|${l.target}`}>
+                <Typography variant="body2">Shows <Box component="span" sx={{ fontFamily: monoStack, overflowWrap: "anywhere" }}>{l.shown}</Box></Typography>
+                <Typography variant="body2">Goes to <Box component="span" sx={{ fontFamily: monoStack, overflowWrap: "anywhere" }}>{l.target}</Box></Typography>
+              </Box>
+            ))}
+          </Stack>
+        </Section>
+      ) : null}
+
       <AllowListSection reports={d?.analyzer_reports ?? []} />
 
       {ci?.verdict_explanation ? (

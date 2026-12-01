@@ -172,6 +172,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- A site on a free host (`evil.pages.dev`, `alice.github.io`) is now its own domain, not the platform's. Reputation lookups, allow-lists and the same-domain-as-sender check no longer treat every tenant of a shared host as one site.
 - A repeated finalisation of a case already in a campaign sends `campaign_updated` again, and
   TheHive's campaign sync is idempotent, so the alert is not duplicated. The run also stores the
   case's ChromaDB document if it is missing and tags the campaign's members, so a worker killed

@@ -351,6 +351,7 @@ class InvestigationDetailsSerializer(InvestigationRowSerializer):
             "classification_ai": normalize_result_to_api(obj.results_ai),
             "category_ai": obj.category_ai,
             "verdict_explanation": obj.verdict_explanation,
+            "link_mismatches": getattr(getattr(getattr(obj, "fileOrMail", None), "mail", None), "link_mismatches", None) or [],
         }
 
     def get_reporter_note(self, obj: Case) -> str:

@@ -19,6 +19,7 @@ from bs4 import BeautifulSoup
 
 from common.visible_text import content_flags
 from mail_feeder.mail_utils.link_mismatch import find_link_mismatches
+from common.calendar_text import parse_ics
 from email.utils import parseaddr
 from email import message_from_bytes
 
@@ -271,6 +272,12 @@ def email_analysis(filename, exclude_private_ip, check_spf, check_dkim, file_out
                 if not payload:
                     continue
                 text = payload.decode('utf-8', errors='ignore')
+
+                # An invitation hides its payload in LOCATION, DESCRIPTION, URL and the people: no body text shows them.
+                if part.get_content_type() in ("text/calendar", "application/ics") or (part.get_filename() or "").lower().endswith(".ics"):
+                    invite = parse_ics(payload)
+                    candidates.extend(invite.urls)
+                    body_email.extend(invite.emails)
 
                 if part.get_content_type() == "text/plain":
                     plain_parts.append(text)

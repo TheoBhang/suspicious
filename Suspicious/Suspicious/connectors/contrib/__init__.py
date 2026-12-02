@@ -16,4 +16,5 @@ BUILTIN_CONNECTOR_PATHS: tuple[str, ...] = (
     "connectors.contrib.fixture.connector:FixtureEngineConnector",
     "connectors.contrib.domain_intel.connector:DomainIntelConnector",
     "connectors.contrib.url_evidence.connector:UrlEvidenceConnector",
+    "connectors.contrib.watcher_context.connector:WatcherContextConnector",
 )

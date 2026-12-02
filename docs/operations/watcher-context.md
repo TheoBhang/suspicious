@@ -48,3 +48,12 @@ All read `GET /api/submissions/<id>/about-domains/`, which answers `domains` (li
 | An analyst (CERT or Admin, or a CISO acting in their scope, not on their own submission: the same rule as the other analyst extras) | The same sentences, plus the details: Watcher's rating and its meaning, registrar, registration and expiry dates, IP, web status, takedown, legal and blocking requests, UDRP status, and for a look-alike its status, source and what it imitates. |
 
 With either connector off, the endpoint answers `{"enabled": false}`: no tab, no preview, no button. A domain Watcher does not mention is left out; a case Watcher knows nothing about has no tab. Another reporter's submission answers 404 as usual.
+
+## In the downloadable case report (HTML and Markdown)
+
+Both formats of the case report (`GET /api/cases/<id>/report/` and `report.md`) carry what the connectors add:
+
+- a **Watcher** section, when both Watcher connectors are on and Watcher knows a domain of the case: each domain, where it appears, and what Watcher says. The same split as the Watcher tab: a reporter who downloads the report gets the sentences; an analyst also gets the details (rating, registrar, dates, takedown, UDRP, what a look-alike imitates);
+- in each flagged indicator's block, small tables and a line in the key findings for the built-in connectors that reported on it: **Address checks** (`url_evidence`: the points and the reason for each), **Look-alike of our domains** and **Domain age** (`domain_intel`), and **Watcher detection** (status, source, whether it counts in the verdict; the imitated domain for analysts only).
+
+Both formats use the same data and the same escaping rules: in Markdown every outside value is escaped or in a code span, in HTML it is autoescaped.

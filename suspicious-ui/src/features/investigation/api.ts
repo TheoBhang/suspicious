@@ -53,6 +53,8 @@ type InvestigationRow = {
   is_exercise?: boolean;
   /** An analyst has saved a verdict on this case. */
   is_reviewed?: boolean;
+  /** Names of the watch rules this case matched. */
+  watch_rules?: string[];
   /** Relative URL to the rendered .eml→png preview, or null when absent / not a mail. */
   mail_preview_url?: string | null;
 };
@@ -118,6 +120,7 @@ export type AnalysisHealth = {
 type InvestigationCaseInfos = {
   id?: number;
   verdict_explanation?: VerdictExplanationDTO | null;
+  watch_hits?: { rule: string; field: string; excerpt: string }[];
   score?: number | null;
   confidence?: number | null;
   results?: string | null;
@@ -289,6 +292,7 @@ function normalizeRow(input: unknown): InvestigationRow {
     is_challenged: asBoolean(row.is_challenged, false),
     is_exercise: asBoolean(row.is_exercise, false),
     is_reviewed: asBoolean(row.is_reviewed, false),
+    watch_rules: asStringArray(row.watch_rules),
   };
 }
 

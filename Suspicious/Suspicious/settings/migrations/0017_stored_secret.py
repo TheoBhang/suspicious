@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('settings', '0014_list_user_set_null'),
+        ('settings', '0016_pattern_watch'),
     ]
 
     operations = [

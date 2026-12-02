@@ -7,7 +7,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('case_handler', '0032_case_external_ref'),
+        ('case_handler', '0034_case_reviewed'),
     ]
 
     operations = [

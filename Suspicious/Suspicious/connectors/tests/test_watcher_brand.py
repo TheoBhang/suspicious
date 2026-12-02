@@ -62,6 +62,10 @@ class WatcherThreatsTest(SimpleTestCase):
         self.assertEqual(self.threats.detection("a.test")["corporate"], "ours.test")
         self.assertEqual(self.threats.detection("b.test")["corporate"], "ours")
         self.assertIsNone(self.threats.detection("c.test"))
+        self.assertEqual(self.threats.store([{"domain_name": "adopted.test", "status": "confirmed", "legitimate": True},
+                                             {"domain_name": "kept.test", "status": "confirmed", "legitimate": False, "monitored": True}]), 1)
+        self.assertIsNone(self.threats.detection("adopted.test"))
+        self.assertEqual(self.threats.detection("kept.test")["status"], "confirmed")
         self.assertIsNone(self.threats.detection("nope.test"))
 
     def test_sync_asks_for_the_two_statuses_and_keeps_them(self):

@@ -9,7 +9,7 @@ class Migration(migrations.Migration):
 
     dependencies = [
         ('case_handler', '0032_case_external_ref'),
-        ('settings', '0014_list_user_set_null'),
+        ('settings', '0015_allow_list_include_subdomains'),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
     ]
 

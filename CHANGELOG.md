@@ -37,6 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- The downloadable case report (HTML and Markdown) includes the connectors' new information: a Watcher section (sentences for a reporter, details for an analyst) and, per flagged indicator, tables and key findings for the address checks (`url_evidence`), the look-alike and domain-age checks (`domain_intel`) and the Watcher detection.
 - A **Watcher** tab and an Overview preview in the Submissions and Investigation drawers, when the `watcher` and `watcher_context` connectors are enabled and Watcher knows a domain of the case: each known domain (links, domains in the mail, sender) with where it appears and what Watcher says. Reporters get sentences, analysts the details. `GET /api/submissions/<id>/about-domains/` also answers `indicators`.
 - "About this domain" on each URL group of a submission when the `watcher` and `watcher_context` connectors are both enabled and Watcher knows the domain: plain sentences for the reporter, the details (rating, registrar, dates, takedown, UDRP, what a look-alike imitates) for analysts. New endpoint `GET /api/submissions/<id>/about-domains/`.
 - `watcher_context` connector (off by default): shows what Watcher knows about the domains in a case (monitored and its rating, legitimate, confirmed or suspected look-alike) as an info-level report that never votes. The `watcher` sync now also keeps Watcher's confirmed and suspected detections. See `docs/operations/watcher-context.md`.

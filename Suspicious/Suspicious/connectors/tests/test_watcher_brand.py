@@ -1,12 +1,12 @@
 from unittest import mock
 
 from django.core.cache import cache
-from django.test import SimpleTestCase
+from django.test import TestCase
 
 from connectors.contrib.watcher import brand, sync
 
 
-class WatcherBrandTest(SimpleTestCase):
+class WatcherBrandTest(TestCase):
     def setUp(self):
         cache.delete(brand.CACHE_KEY)
 
@@ -45,7 +45,7 @@ class WatcherBrandTest(SimpleTestCase):
         self.assertEqual(brand.watcher_brand(), (frozenset(), frozenset()))
 
 
-class WatcherThreatsTest(SimpleTestCase):
+class WatcherThreatsTest(TestCase):
     def setUp(self):
         from connectors.contrib.watcher import threats
 

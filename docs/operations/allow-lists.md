@@ -16,6 +16,7 @@ An allow-listed observable gets its Safe verdict at submission time and no Corte
 
 - **IPs** are matched on the parsed address, so `2606:4700:4700:0:0:0:0:1111` and `2606:4700:4700::1111` are the same entry.
 - **Domains** are matched exactly. Allow-listing `google.com` does not allow `sites.google.com`, `google.com.evil.tld` or `evil-google.com`. List the subdomain itself if you want it skipped.
+- **Watcher lists follow Watcher.** Every 5 minutes the `watcher` connector copies Watcher's monitored and legitimate domains, and removes the ones Watcher no longer lists, so a domain removed in Watcher is no longer denied or allow-listed here after the next sync. Rows added by hand in the admin (no Watcher id) are kept. If Watcher answers with an empty list, or the fetch fails, nothing is removed.
 - **Precedence**: an allow-list entry never beats a deny-listed domain, a Watcher monitored domain or a campaign domain. A domain on both an allow list and the deny list is marked dangerous and not analysed; a domain on both an allow list and the campaign list is analysed as usual.
 
 ## MISP: what is not shared

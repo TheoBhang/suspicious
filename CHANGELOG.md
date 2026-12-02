@@ -172,6 +172,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The `watcher` sync now removes the monitored and legitimate domains Watcher no longer lists. Before, a domain removed in Watcher stayed denied (or allow-listed) here for good. Rows added by hand are kept, and an empty answer or a failed fetch removes nothing.
 - A repeated finalisation of a case already in a campaign sends `campaign_updated` again, and
   TheHive's campaign sync is idempotent, so the alert is not duplicated. The run also stores the
   case's ChromaDB document if it is missing and tags the campaign's members, so a worker killed

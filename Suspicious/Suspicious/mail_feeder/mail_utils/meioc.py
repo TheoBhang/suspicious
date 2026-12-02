@@ -17,6 +17,7 @@ from pathlib import Path
 from email import policy
 from bs4 import BeautifulSoup
 
+from common.visible_text import content_flags
 from mail_feeder.mail_utils.link_mismatch import find_link_mismatches
 from email.utils import parseaddr
 from email import message_from_bytes
@@ -82,6 +83,7 @@ def normalize_headers(raw_email_bytes):
 def email_analysis(filename, exclude_private_ip, check_spf, check_dkim, file_output):
     urls_list = []
     link_mismatches = []
+    html_parts, plain_parts = [], []
     body_Hash = []
     hops_list = []
     hops_list_ip = []
@@ -271,6 +273,7 @@ def email_analysis(filename, exclude_private_ip, check_spf, check_dkim, file_out
                 text = payload.decode('utf-8', errors='ignore')
 
                 if part.get_content_type() == "text/plain":
+                    plain_parts.append(text)
                     candidates.extend(re.findall(r'(?:https?://|www\.)[^\s<>"]+', text))
                     body_IP.extend(re.findall(r"[0-9]+(?:\.[0-9]+){3}", str(part.get_payload()), re.DOTALL | re.X))
 
@@ -281,6 +284,7 @@ def email_analysis(filename, exclude_private_ip, check_spf, check_dkim, file_out
                         body_Hash.extend(re.findall(pattern, part.get_content(), re.IGNORECASE))
 
                 if part.get_content_type() == "text/html":
+                    html_parts.append(text)
                     try:
                         soup = BeautifulSoup(text, 'html.parser')
                         for a in soup.find_all('a', href=True):
@@ -344,6 +348,14 @@ def email_analysis(filename, exclude_private_ip, check_spf, check_dkim, file_out
 
         if link_mismatches:
             result_meioc["link_mismatches"] = link_mismatches
+
+        try:
+            flags = content_flags(html_parts, plain_parts)
+        except Exception as exc:  # noqa: BLE001 -- a flag is advice, never a reason to lose the IOCs
+            fetch_mail_logger.warning("Content flags skipped (%s)", type(exc).__name__)
+            flags = []
+        if flags:
+            result_meioc["content_flags"] = flags
 
         if attachments_ist:
             result_meioc["attachments"] = attachments_ist

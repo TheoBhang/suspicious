@@ -374,6 +374,7 @@ class InvestigationDetailsSerializer(InvestigationRowSerializer):
                 for h in obj.watch_hits.all()
             ],
             "link_mismatches": getattr(getattr(getattr(obj, "fileOrMail", None), "mail", None), "link_mismatches", None) or [],
+            "content_flags": getattr(getattr(getattr(obj, "fileOrMail", None), "mail", None), "content_flags", None) or [],
         }
 
     def get_reporter_note(self, obj: Case) -> str:

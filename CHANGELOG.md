@@ -172,6 +172,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The sender of a reported mail is now saved. The parser calls it `from_addr` and the mail record read `mail_from`, so `Mail.mail_from` was empty on every mail. Existing mails stay empty; new ones fill the TheHive challenge's From, the SIEM export, and the planner's "same domain as the sender" ordering.
 - A repeated finalisation of a case already in a campaign sends `campaign_updated` again, and
   TheHive's campaign sync is idempotent, so the alert is not duplicated. The run also stores the
   case's ChromaDB document if it is missing and tags the campaign's members, so a worker killed

@@ -37,6 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- "About this domain" on each URL group of a submission when the `watcher` and `watcher_context` connectors are both enabled and Watcher knows the domain: plain sentences for the reporter, the details (rating, registrar, dates, takedown, UDRP, what a look-alike imitates) for analysts. New endpoint `GET /api/submissions/<id>/about-domains/`.
 - `watcher_context` connector (off by default): shows what Watcher knows about the domains in a case (monitored and its rating, legitimate, confirmed or suspected look-alike) as an info-level report that never votes. The `watcher` sync now also keeps Watcher's confirmed and suspected detections. See `docs/operations/watcher-context.md`.
 - The `watcher` connector also reads Watcher's corporate keywords and corporate domains at each sync; the `url_evidence` brand check uses them beside the company domains.
 - `url_evidence` connector (off by default): reads the address of each URL for specific tricks (a domain before the `@`, a disguised IP, a free or dynamic host, the company name on another host, an address or another URL inside the link) and records points and reasons in a report. It only records for now: it never votes. See `docs/operations/url-evidence.md`.

@@ -373,6 +373,7 @@ class InvestigationDetailsSerializer(InvestigationRowSerializer):
                 {"rule": h.rule_name, "field": h.field, "excerpt": h.excerpt}
                 for h in obj.watch_hits.all()
             ],
+            "link_mismatches": getattr(getattr(getattr(obj, "fileOrMail", None), "mail", None), "link_mismatches", None) or [],
         }
 
     def get_reporter_note(self, obj: Case) -> str:

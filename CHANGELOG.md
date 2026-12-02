@@ -154,6 +154,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- A domain Watcher monitors is deny-listed (Dangerous) only when Watcher rates it 3 to 6 or does not rate it. A site rated 1 (Unknown) or 2 (Suspicious, not harmful) no longer makes a link Dangerous by itself; it is still never allow-listed.
 - Case report (HTML and Markdown) redesigned: one block per indicator with type-specific details
   (location, Whois/RDAP, categorization, URL, hash, VirusTotal), key findings and a connector
   summary ordered by severity with a legend; mail and file cases now show their indicators and

@@ -8,7 +8,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('case_handler', '0032_case_external_ref'),
+        ('case_handler', '0033_case_exercise_tag'),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
     ]
 

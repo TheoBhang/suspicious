@@ -31,3 +31,13 @@ A second analyzer in the same connector, **tier 2**, looks only at the look-alik
 
 Once you are satisfied, turn on the connector setting **`detection_counts`**: a confirmed detection then counts as `suspicious` at tier 2. It can never make a link Dangerous alone, but a trusted flag stops a tier-1 "clean" from making the link Safe (without it, a link to a confirmed imitation of your domain finishes Safe if reputation services have not heard of it). Sender domains are checked too. Statuses `false_positive`, `resolved`, `pending`, and (Watcher 4) already-adopted legitimate domains are never used.
 
+## "About this domain" in the case
+
+When **both** the `watcher` and the `watcher_context` connectors are enabled, two places show what Watcher knows, only for a domain Watcher knows: each URL group of a submission (Analysis tab, in the group's content) has an **About this domain** button, and the Investigation page's case view has a **Known to Watcher** row with one button per known domain (that view has no URL groups). Both open a panel read from `GET /api/submissions/<id>/about-domains/`:
+
+| Who | What the panel shows |
+|---|---|
+| The person who reported the mail (and anyone who can open the submission without analyst rights) | One plain sentence per fact: "Our security team has flagged this domain as suspicious", "...is keeping an eye on this domain", "This is one of our organisation's own domains", "This domain looks like one of ours. Our security monitoring has flagged it as a possible imitation." No rating, no registrar, no takedown or legal state, no name of the domain it imitates. |
+| An analyst (CERT or Admin, or a CISO acting in their scope, not on their own submission: the same rule as the other analyst extras) | The same sentences, plus the details: Watcher's rating and its meaning, registrar, registration and expiry dates, IP, web status, takedown, legal and blocking requests, UDRP status, and for a look-alike its status, source and what it imitates. |
+
+With either connector off, the endpoint answers `{"enabled": false}` and the button does not exist. A domain Watcher does not mention has no button. Another reporter's submission answers 404 as usual.

@@ -281,6 +281,7 @@ from 1.8.2 (what production runs): read "Upgrading" below first.
 
 - A site on a free host (`evil.pages.dev`, `alice.github.io`) is now its own domain, not the platform's. Reputation lookups, allow-lists and the same-domain-as-sender check no longer treat every tenant of a shared host as one site.
 - The sender of a reported mail is now saved. The parser calls it `from_addr` and the mail record read `mail_from`, so `Mail.mail_from` was empty on every mail. Existing mails stay empty; new ones fill the TheHive challenge's From, the SIEM export, and the planner's "same domain as the sender" ordering.
+- The `watcher` sync now removes the monitored and legitimate domains Watcher no longer lists. Before, a domain removed in Watcher stayed denied (or allow-listed) here for good. Rows added by hand are kept, and an empty answer or a failed fetch removes nothing.
 - A repeated finalisation of a case already in a campaign sends `campaign_updated` again, and
   TheHive's campaign sync is idempotent, so the alert is not duplicated. The run also stores the
   case's ChromaDB document if it is missing and tags the campaign's members, so a worker killed
